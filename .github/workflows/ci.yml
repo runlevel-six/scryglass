@@ -109,7 +109,9 @@ jobs:
 
       - uses: golangci/golangci-lint-action@v8
         with:
-          version: latest
+          # Pinned, not `latest`: v2.16.0 (2026-12) added gosec findings that failed
+          # other repositories' Lint on unchanged code. Bump it on purpose.
+          version: v2.15.0
 
   image:
     name: Build image
